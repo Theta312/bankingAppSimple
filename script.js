@@ -64,6 +64,7 @@ function deposit() {
         document.querySelector('#alert1').classList.add('check')
         description.value = '';
         transferIn.value = '';
+        console.log(balance)
     } else {
         description.value = '';
         transferIn.value = '';
@@ -76,8 +77,8 @@ function transferOut() {
     const typeOfAccount = selectedForm.value;
     const money = moneyTransferOut.value;
     if (nameWanted && typeOfAccount && money) {
-        let newBalance = balanceValue - Number(money);
-        balance.innerText = newBalance.toFixed(2);
+        balanceValue = balanceValue - Number(money);
+        balance.innerText = balanceValue.toFixed(2);
 
         let tr = document.createElement('tr');
         tr.classList.add('data');
@@ -94,11 +95,12 @@ function transferOut() {
         tr.appendChild(heading);
         tr.appendChild(data1);
         tr.appendChild(data2);
-        tbody.appendChild(tr);
+        tbody.prepend(tr);
         document.querySelector('#alert2').classList.add('check')
         namePerson.value = '';
         selectedForm.value = '';
-        moneyTransferOut.value = ''
+        moneyTransferOut.value = '';
+        console.log(balance)
 
     } else {
         namePerson.value = '';
