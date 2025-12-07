@@ -1,0 +1,110 @@
+
+
+const number = document.querySelector('#number');
+const balance = document.querySelector('#balance');
+const show = document.querySelector('#show');
+const description = document.querySelector('#DescriptionTransfer')
+const transferIn = document.querySelector('#numberTransfer')
+const button = document.querySelector('#button');
+const tbody = document.querySelector('#tbody');
+const namePerson = document.querySelector('#nameOfPerson');
+const selectedForm = document.querySelector('.form-select');
+const moneyTransferOut = document.querySelector('#numberTransferOut');
+const buttonTransferOut = document.querySelector('#buttonTransferOut')
+
+
+// logic
+show.src ='./images/hide.png'
+let balanceValue = 12.50
+
+//values
+
+balance.innerText = balanceValue.toFixed(2);
+let currentDate = new Date();
+let dateString = currentDate.toLocaleDateString();
+let showNumber = true;
+number.innerText = 'XXXXXXX2233'
+
+function hideOrNot() {
+    if (showNumber) {
+        show.src = './images/view.png'
+        number.innerText = '23524352233';
+        showNumber = false
+    } else if (!showNumber) {
+        show.src = './images/hide.png'
+        number.innerText = 'XXXXXXX2233';
+        showNumber = true
+    };
+};
+
+function deposit() {
+    const descriptionWanted = description.value;
+    const moneyTransferIn = transferIn.value;
+
+    if (descriptionWanted !== '' && moneyTransferIn) {
+        let newBalance = balanceValue + Number(moneyTransferIn);
+        balanceValue = newBalance;
+        balance.innerText = balanceValue.toFixed(2);
+
+        let tr = document.createElement('tr');
+        tr.classList.add('data');
+        tr.innerHTML = `
+            <th scope="row" class="date">${dateString}</th>
+            <td class="desc">
+            Completed.. <br/> ${descriptionWanted}
+            </td>
+            <td class="total">+$${moneyTransferIn}</td>
+        `
+        tbody.prepend(tr)
+        document.querySelector('#alert1').classList.add('check')
+        description.value = '';
+        transferIn.value = '';
+    } else {
+        description.value = '';
+        transferIn.value = '';
+        return;
+    }
+};
+
+function transferOut() {
+    const nameWanted = namePerson.value;
+    const typeOfAccount = selectedForm.value;
+    const money = moneyTransferOut.value;
+    if (nameWanted && typeOfAccount && money) {
+        let newBalance = balanceValue - Number(money);
+        balance.innerText = newBalance.toFixed(2);
+
+        let tr = document.createElement('tr');
+        tr.classList.add('data');
+        let heading = document.createElement('th');
+        heading.scope = 'row';
+        heading.classList.add('date');
+        heading.innerText = `${dateString}`;
+        let data1 = document.createElement('td');
+        data1.classList.add('desc');
+        data1.innerHTML = `Completed.. <br/> ${typeOfAccount} transfer to: ${nameWanted}`;
+        let data2 = document.createElement('td');
+        data2.classList.add('total');
+        data2.innerHTML = `-$${money}`
+        tr.appendChild(heading);
+        tr.appendChild(data1);
+        tr.appendChild(data2);
+        tbody.appendChild(tr);
+        document.querySelector('#alert2').classList.add('check')
+        namePerson.value = '';
+        selectedForm.value = '';
+        moneyTransferOut.value = ''
+
+    } else {
+        namePerson.value = '';
+        selectedForm.value = '';
+        moneyTransferOut.value = ''
+        return 
+    }
+}
+
+
+
+show.addEventListener('click', hideOrNot);
+button.addEventListener('click', deposit);
+buttonTransferOut.addEventListener('click', transferOut )
