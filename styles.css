@@ -20,6 +20,30 @@
         display: flex;
         justify-content: center;
     }
+
+    #parent2 {
+        margin-right: 40px;
+    }
+
+    .row>.card {
+        max-width: 60vw;
+        margin: 0 auto;
+    }
+
+    #my-table {
+        max-width: 80vw;
+    }
+
+    td.total {
+        font-size: 1.2em !important;
+        display: flex;
+        justify-content: center;
+    
+    }
+
+    td.desc {
+        font-size: 1.2em !important;
+    }
 }
 
 @media only screen and (max-width: 432px) {
@@ -40,6 +64,83 @@
     }
 }
 
+body {
+    background: #0E0E55;
+    background: linear-gradient(143deg, rgba(14, 14, 85, 1) 50%, rgba(71, 71, 212, 1) 100%);
+    min-width: 100vw;
+    min-height: 100vh;
+}
+
+#list-tab a {
+    background-color: #0E0E55;
+    color: whitesmoke
+}
+
+.name {
+    font-size: 2.9em;
+}
+
+#balance {
+    font-size: 3em !important;
+}
+
+#test1 {
+    font-size: 1.2em;
+    margin-top: 40px;
+    line-height: .98;
+}
+
+#list-tab a.active {
+    background-color: whitesmoke !important;
+    color: darkgrey;
+}
+
+h2 {
+    color: whitesmoke !important;
+    font-family: "Funnel Display", sans-serif;
+}
+
+nav {
+    background-color: white;
+    color:#0E0E55;
+    opacity: .9;
+    font-size: 1.2rem;
+    word-spacing: 2px;
+    font-family: "Funnel Display", sans-serif;
+}
+
+td.total.negative {
+    color: #ff474c
+}
+
+td.total.positive {
+    color: #88E788;
+}
+
+td.total {
+    font-size: 1.7em;
+    display: flex;
+    justify-content: center;
+    
+}
+
+td.desc {
+    font-size: 1.6em;
+}
+
+.date {
+    font-size: 1.4em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 30px;
+}
+
+#parent2 {
+    margin-top: 20px;
+    margin-left: 40px;
+}
+
 #my-img {
     height: auto;
 }
@@ -53,6 +154,7 @@
 
 #my-table {
     height: 40vh;
+    overflow: scroll;
 }
 
 #my-table table {

@@ -1,4 +1,5 @@
 
+const alertList = document.querySelectorAll('.alert');
 
 const number = document.querySelector('#number');
 const balance = document.querySelector('#balance');
@@ -11,7 +12,7 @@ const namePerson = document.querySelector('#nameOfPerson');
 const selectedForm = document.querySelector('.form-select');
 const moneyTransferOut = document.querySelector('#numberTransferOut');
 const buttonTransferOut = document.querySelector('#buttonTransferOut')
-
+console.log(alertList)
 
 // logic
 show.src ='./images/hide.png'
@@ -37,6 +38,10 @@ function hideOrNot() {
     };
 };
 
+function closeAlert(e) {
+    e.target.classList.toggle('check');
+}
+
 function deposit() {
     const descriptionWanted = description.value;
     const moneyTransferIn = transferIn.value;
@@ -53,7 +58,7 @@ function deposit() {
             <td class="desc">
             Completed.. <br/> ${descriptionWanted}
             </td>
-            <td class="total">+$${moneyTransferIn}</td>
+            <td class="total positive">+$${moneyTransferIn}</td>
         `
         tbody.prepend(tr)
         document.querySelector('#alert1').classList.add('check')
@@ -84,7 +89,7 @@ function transferOut() {
         data1.classList.add('desc');
         data1.innerHTML = `Completed.. <br/> ${typeOfAccount} transfer to: ${nameWanted}`;
         let data2 = document.createElement('td');
-        data2.classList.add('total');
+        data2.classList.add('total', 'negative');
         data2.innerHTML = `-$${money}`
         tr.appendChild(heading);
         tr.appendChild(data1);
@@ -102,6 +107,11 @@ function transferOut() {
         return 
     }
 }
+
+
+for (let i = 0; i < alertList.length; i++) {
+    alertList[i].addEventListener('click', closeAlert)
+};
 
 
 

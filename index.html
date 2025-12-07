@@ -6,11 +6,14 @@
     <title>Preview</title>
     <link rel="stylesheet" href="./styles.css">
     <script src="./script.js" async ></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@300..800&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 </head>
 <body>
     <!-- header nav -->
-    <nav class="navbar navbar-expand-lg bg-dark border-bottom border-body" data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg  border-bottom border-body" >
         <div class="container-fluid">
             <a class="navbar-brand" href="#">Navbar</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
@@ -40,22 +43,22 @@
     </nav>
 
     <!-- MAIN CONTENT -->
-    <main class="container-md ms-md-5 mt-4 my-content">
+    <main class="container-md mt-4 my-content">
         <!-- nav list -->
-        <div class="row my-list d-flex justify-content-center ">
+        <div class="row my-list d-flex justify-content-center">
             <div class="col-12 col-md-4">
                 <div class="list-group" id="list-tab" role="tablist">
-                    <a class="list-group-item list-group-item-secondary list-group-item-action active" id="list-account-list" data-bs-toggle="list"
+                    <a class="list-group-item  list-group-item-action active" id="list-account-list" data-bs-toggle="list"
                         href="#account-balance" role="tab" aria-controls="account-balance">Account Balance</a>
-                    <a class="list-group-item list-group-item-secondary list-group-item-action" id="list-transfer-in-list" data-bs-toggle="list"
+                    <a class="list-group-item  list-group-item-action" id="list-transfer-in-list" data-bs-toggle="list"
                         href="#transfer-in" role="tab" aria-controls="transfer-in">Transfer In</a>
-                    <a class="list-group-item list-group-item-secondary list-group-item-action" id="list-transfer-out-list" data-bs-toggle="list"
+                    <a class="list-group-item  list-group-item-action" id="list-transfer-out-list" data-bs-toggle="list"
                         href="#transfer-out" role="tab" aria-controls="transfer-out">Transfer Out</a>
                 </div>
             </div>
 
             <!-- imformation -->
-            <div class="col-12 col-md-8 information">
+            <div class="col-12 col-md-7 information" id="parent2">
                 <div class="tab-content" id="nav-tabContent">
                     <div class="tab-pane fade show active" id="account-balance" role="tabpanel" aria-labelledby="list-home-list">
                         <div class="row">
@@ -71,7 +74,7 @@
                                                 <img src="" id="show" alt="">
                                             </span>
                                             </p>
-                                            <p class="card-text text-body-secondary">Bank Account Balance: <br/> $<span id="balance" ></span></p>
+                                            <p class="card-text text-body-secondary" id="test1">Bank Account Balance: <br/> $<span id="balance" ></span></p>
                                         </div>
                                     </div>
                                 </div>
